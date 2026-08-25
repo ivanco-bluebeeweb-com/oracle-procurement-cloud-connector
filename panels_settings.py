@@ -18,7 +18,7 @@ def _connection_row(connection: dict) -> ui.UINode:
         ui.Text(f"Auth: {connection.get('auth_mode', '')}", variant="caption"),
         ui.Button(
             "Disconnect", variant="danger", size="sm",
-            on_click=ui.Call("disconnect_oracle_procurement", {"connection_id": connection.get("id", "")}),
+            on_click=ui.Call("disconnect_procurement", {"connection_id": connection.get("id", "")}),
         ),
     ])
 

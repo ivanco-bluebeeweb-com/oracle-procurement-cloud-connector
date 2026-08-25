@@ -119,9 +119,9 @@ async def connect_oracle_procurement(ctx, params: ConnectOracleProcurementParams
     return ActionResult.ok(_connection_entity(record))
 
 
-@chat.function("disconnect_oracle_procurement", "Disconnect one Oracle Fusion Cloud Procurement pod: deletes only the credentials saved in Imperal. Nothing is changed in Oracle.", action_type="write", chain_callable=True, data_model=DeleteResult, event="oracle-procurement-cloud-connector.disconnect_oracle_procurement", effects=["oracle_procurement.provider.disconnected"])
-async def disconnect_oracle_procurement(ctx, params: DisconnectOracleProcurementParams) -> ActionResult:
-    """Imperal action: disconnect_oracle_procurement."""
+@chat.function("disconnect_procurement", "Disconnect one Oracle Fusion Cloud Procurement pod: deletes only the credentials saved in Imperal. Nothing is changed in Oracle.", action_type="write", chain_callable=True, data_model=DeleteResult, event="oracle-procurement-cloud-connector.disconnect_procurement", effects=["oracle_procurement.provider.disconnected"])
+async def disconnect_procurement(ctx, params: DisconnectOracleProcurementParams) -> ActionResult:
+    """Imperal action: disconnect_procurement."""
     connections = await _load_connections(ctx)
     remaining = [c for c in connections if c.get("id") != params.connection_id]
     if len(remaining) == len(connections):
@@ -303,9 +303,9 @@ _AUDIT_RESOURCES = [
 ]
 
 
-@chat.function("audit_oracle_procurement_access", "Probe every core Oracle Procurement Cloud resource (Requisitions, POs, Suppliers, Agreements, Negotiations, Supplier Registrations) and report which are actually enabled for this pod, without changing anything.", action_type="read", chain_callable=True, data_model=AccessAudit, event="oracle-procurement-cloud-connector.audit_oracle_procurement_access")
-async def audit_oracle_procurement_access(ctx, params: AuditAccessParams) -> ActionResult:
-    """Imperal action: audit_oracle_procurement_access."""
+@chat.function("audit_procurement_access", "Probe every core Oracle Procurement Cloud resource (Requisitions, POs, Suppliers, Agreements, Negotiations, Supplier Registrations) and report which are actually enabled for this pod, without changing anything.", action_type="read", chain_callable=True, data_model=AccessAudit, event="oracle-procurement-cloud-connector.audit_procurement_access")
+async def audit_procurement_access(ctx, params: AuditAccessParams) -> ActionResult:
+    """Imperal action: audit_procurement_access."""
     connection = await _resolve_connection(ctx, params.connection_id)
     if not connection:
         return await _no_connection_error()

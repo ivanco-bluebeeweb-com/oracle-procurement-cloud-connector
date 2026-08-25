@@ -40,7 +40,7 @@ chat = ChatExtension(
 
 ext.secret(
     "oracle_procurement_connections",
-    "JSON list of connected Oracle Procurement Cloud pods and encrypted credentials. Managed only through connect_oracle_procurement and disconnect_oracle_procurement.",
+    "JSON list of connected Oracle Procurement Cloud pods and encrypted credentials. Managed only through connect_oracle_procurement and disconnect_procurement.",
     required=True,
     write_mode="both",
     max_bytes=65536,
