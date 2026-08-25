@@ -44,5 +44,22 @@ ext.secret(
     required=True,
     write_mode="both",
     max_bytes=65536,
-    rotation_hint="Rotate the underlying OAuth2 client secret or Basic Auth password in Oracle, then reconnect.",
-)
+    rotation_hint_days=90,
+)(lambda: None)
+
+
+@ext.health_check
+async def health_check(ctx) -> dict:
+    """Report whether at least one Oracle Procurement Cloud pod is connected."""
+    import json
+    raw = await ctx.secrets.get("oracle_procurement_connections")
+    connections = []
+    if raw:
+        try:
+            connections = json.loads(raw)
+        except (TypeError, ValueError):
+            connections = []
+    return {
+        "healthy": bool(connections),
+        "detail": f"{len(connections)} Oracle Procurement Cloud pod(s) connected" if connections else "No Oracle Procurement Cloud pod connected yet",
+    }
