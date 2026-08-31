@@ -120,6 +120,8 @@ class OracleProcurementConnection(sdl.Entity):
 
 
 class ConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[OracleProcurementConnection] = Field(default_factory=list)
 
 
@@ -130,21 +132,28 @@ class ProcurementRecord(sdl.Entity):
 
 
 class ProcurementRecordList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[ProcurementRecord] = Field(default_factory=list)
     count: int = 0
 
 
 class DeleteResult(sdl.Entity):
+    title: str = ""
     id: str
     deleted: bool
 
 
 class Capability(sdl.Entity):
+    id: str = ""
+    title: str = ""
     resource: str
     available: bool
 
 
 class AccessAudit(sdl.Entity):
+    id: str = ""
+    title: str = ""
     checks: list[Capability] = Field(default_factory=list)
     available_count: int = 0
     unavailable_count: int = 0
