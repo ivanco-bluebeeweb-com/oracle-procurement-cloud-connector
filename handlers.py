@@ -116,7 +116,7 @@ async def connect_oracle_procurement(ctx, params: ConnectOracleProcurementParams
     connections = await _load_connections(ctx)
     connections.append(record)
     await _save_connections(ctx, connections)
-    return ActionResult.success(_connection_entity(record)), summary="Oracle procurement connected."
+    return ActionResult.success(_connection_entity(record), summary="Oracle procurement connected.")
 
 
 @chat.function("disconnect_procurement", "Disconnect one Oracle Fusion Cloud Procurement pod: deletes only the credentials saved in Imperal. Nothing is changed in Oracle.", action_type="write", chain_callable=True, data_model=DeleteResult, event="oracle-procurement-cloud-connector.disconnect_procurement", effects=["oracle_procurement.provider.disconnected"])
@@ -127,14 +127,14 @@ async def disconnect_procurement(ctx, params: DisconnectOracleProcurementParams)
     if len(remaining) == len(connections):
         return ActionResult.error(f"No connection found with id '{params.connection_id}'.", code="ORACLE_PROCUREMENT_CONNECTION_NOT_FOUND")
     await _save_connections(ctx, remaining)
-    return ActionResult.success(DeleteResult(id=params.connection_id, deleted=True)), summary="Procurement disconnected."
+    return ActionResult.success(DeleteResult(id=params.connection_id, deleted=True), summary="Procurement disconnected.")
 
 
 @chat.function("list_connections", "List saved Oracle Fusion Cloud Procurement pod connections without exposing credentials.", action_type="read", chain_callable=True, data_model=ConnectionList, event="oracle-procurement-cloud-connector.list_connections")
 async def list_connections(ctx, params: NoParams) -> ActionResult:
     """Imperal action: list_connections."""
     connections = await _load_connections(ctx)
-    return ActionResult.success(ConnectionList(connections=[_connection_entity(c) for c in connections])), summary="Connections listed."
+    return ActionResult.success(ConnectionList(connections=[_connection_entity(c) for c in connections]), summary="Connections listed.")
 
 
 def _record(item: dict, id_key: str, title_keys: list[str]) -> ProcurementRecord:
@@ -156,7 +156,7 @@ async def _list_resource(ctx, params, path: str, id_key: str, title_keys: list[s
     except pc.OracleProcurementError as exc:
         return ActionResult.error(str(exc), code="ORACLE_PROCUREMENT_REQUEST_FAILED", retryable=exc.retryable)
     items = pc.rest_items(body)
-    return ActionResult.success(ProcurementRecordList(items=[_record(i, id_key, title_keys) for i in items], count=len(items))), summary=" list resource done."
+    return ActionResult.success(ProcurementRecordList(items=[_record(i, id_key, title_keys) for i in items], count=len(items)), summary=" list resource done.")
 
 
 async def _get_resource(ctx, params, path: str, id_key: str, title_keys: list[str]) -> ActionResult:
@@ -168,7 +168,7 @@ async def _get_resource(ctx, params, path: str, id_key: str, title_keys: list[st
         body = await client.request("get", path)
     except pc.OracleProcurementError as exc:
         return ActionResult.error(str(exc), code="ORACLE_PROCUREMENT_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(_record(body, id_key, title_keys)), summary=" get resource done."
+    return ActionResult.success(_record(body, id_key, title_keys), summary=" get resource done.")
 
 
 @chat.function("list_requisitions", "List Purchase Requisitions, optionally filtered by status.", action_type="read", chain_callable=True, data_model=ProcurementRecordList, event="oracle-procurement-cloud-connector.list_requisitions")
@@ -200,7 +200,7 @@ async def create_requisition(ctx, params: CreateRequisitionParams) -> ActionResu
         result = await client.request("post", f"{_RES}/purchaseRequisitions", json_body=body)
     except pc.OracleProcurementError as exc:
         return ActionResult.error(str(exc), code="ORACLE_PROCUREMENT_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(_record(result, "RequisitionHeaderId", ["Requisition"])), summary="Requisition created."
+    return ActionResult.success(_record(result, "RequisitionHeaderId", ["Requisition"]), summary="Requisition created.")
 
 
 @chat.function("list_purchase_orders", "List Purchase Orders, optionally filtered by supplier.", action_type="read", chain_callable=True, data_model=ProcurementRecordList, event="oracle-procurement-cloud-connector.list_purchase_orders")
@@ -232,7 +232,7 @@ async def create_purchase_order(ctx, params: CreatePurchaseOrderParams) -> Actio
         result = await client.request("post", f"{_RES}/purchaseOrders", json_body=body)
     except pc.OracleProcurementError as exc:
         return ActionResult.error(str(exc), code="ORACLE_PROCUREMENT_REQUEST_FAILED", retryable=exc.retryable)
-    return ActionResult.success(_record(result, "POHeaderId", ["OrderNumber"])), summary="Purchase order created."
+    return ActionResult.success(_record(result, "POHeaderId", ["OrderNumber"]), summary="Purchase order created.")
 
 
 @chat.function("list_suppliers", "List Suppliers registered on this Oracle Fusion Cloud Procurement pod.", action_type="read", chain_callable=True, data_model=ProcurementRecordList, event="oracle-procurement-cloud-connector.list_suppliers")
@@ -315,4 +315,4 @@ async def audit_procurement_access(ctx, params: AuditAccessParams) -> ActionResu
         available = await client.probe(path)
         checks.append(Capability(resource=label, available=available))
     available_count = sum(1 for c in checks if c.available)
-    return ActionResult.success(AccessAudit(checks=checks, available_count=available_count, unavailable_count=len(checks) - available_count)), summary="Procurement access audit ready."
+    return ActionResult.success(AccessAudit(checks=checks, available_count=available_count, unavailable_count=len(checks) - available_count), summary="Procurement access audit ready.")
