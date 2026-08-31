@@ -1,0 +1,24 @@
+{
+  "connect_oracle_procurement": 0,
+  "disconnect_procurement": 0,
+  "list_connections": 0,
+
+  "list_requisitions": 8,
+  "get_requisition": 8,
+  "list_purchase_orders": 8,
+  "get_purchase_order": 8,
+  "list_suppliers": 8,
+  "get_supplier": 8,
+  "list_purchase_agreements": 8,
+  "get_purchase_agreement": 8,
+  "list_negotiations": 8,
+  "get_negotiation": 8,
+  "list_negotiation_responses": 8,
+  "list_supplier_registrations": 8,
+  "get_supplier_registration": 8,
+
+  "audit_procurement_access": 16,
+
+  "create_requisition": 20,
+  "create_purchase_order": 20
+}
