@@ -16,8 +16,7 @@ import handlers as h
 
 def _settings_button() -> ui.UINode:
     return ui.Button(
-        "App settings", variant="secondary", size="sm", full_width=True,
-        icon="settings", on_click=ui.Call("__panel__oracle_procurement_settings"),
+        "App settings", variant="secondary", size="sm", icon="settings", on_click=ui.Call("__panel__oracle_procurement_settings"),
     )
 
 
@@ -77,8 +76,7 @@ async def oracle_procurement_sidebar(ctx, **kwargs) -> ui.UINode:
     body: list[ui.UINode] = [_connection_rows(connections)]
     if connections:
         body.append(ui.Divider())
-        body.append(ui.Button("Open Procurement overview", variant="primary", size="sm", full_width=True,
-                               on_click=ui.Call("__panel__oracle_procurement_center")))
+        body.append(ui.Button("Open Procurement overview", variant="primary", size="sm", on_click=ui.Call("__panel__oracle_procurement_center")))
     else:
         body.append(ui.Divider())
         body.append(_connect_form())
